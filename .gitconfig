@@ -1,0 +1,31 @@
+[user]
+	name = Corey Minyard
+	email = corey@minyard.net
+	signingKey = FD0D5CE67CE0F59A6688268661F38C90919BFF81
+[sendemail]
+	smtpServer = /usr/local/bin/sendgmail
+	smtpServerOption = -sender=corey@minyard.net
+	chainreplyto = false
+	aliasesFile = /home/cminyard/.mutt/aliases
+	aliasFileType = mutt
+	multiEdit = true
+[push]
+	default = simple
+[color]
+	ui = auto
+[am]
+	messageid = true
+[merge]
+	renamelimit = 10000
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[pull]
+	ff = only
+[protocol "file"]
+	allow = always
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
